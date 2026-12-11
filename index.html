@@ -1,168 +1,663 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101114">
-  <title>KGiZ Entertainment | Play. Create. Explore.</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #101114;
-      color: #f4f4f5;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      min-height: 76px;
-      padding: 18px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #303036;
-      background: #151619;
-    }
-    .logo { font-size: 27px; font-weight: 900; letter-spacing: 2px; }
-    .logo span { color: #e33d46; }
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
-    nav a { color: #ddd; text-decoration: none; font-size: 13px; }
-    nav a:hover { color: #ed444d; }
-    .hero {
-      min-height: 540px;
-      padding: 100px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, #101114 5%, #101114e8 45%, #10111466),
-        radial-gradient(ellipse at 85% 50%, #6d2028, #19191e 65%);
-    }
-    .hero-content { max-width: 650px; }
-    .tag { color: #ed4851; letter-spacing: 4px; font-size: 12px; font-weight: bold; }
-    h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1.05; margin: 22px 0; }
-    h1 span { color: #e64049; }
-    .hero p { color: #b8b8c0; line-height: 1.8; max-width: 540px; }
-    .btn {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 15px 25px;
-      background: #d93640;
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-    section { padding: 75px 8%; }
-    .section-tag { color: #ed4851; font-size: 11px; letter-spacing: 3px; }
-    h2 { font-size: 34px; margin: 13px 0; }
-    .intro { color: #aaa; max-width: 650px; line-height: 1.8; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-top: 35px;
-    }
-    .card {
-      padding: 28px;
-      min-height: 190px;
-      background: #191a1f;
-      border: 1px solid #34343a;
-      border-top: 3px solid #d93640;
-    }
-    .card h3 { margin: 16px 0 10px; }
-    .card p { color: #aaa; font-size: 13px; line-height: 1.7; }
-    .number { color: #e64049; font-weight: bold; font-size: 12px; }
-    .about { background: #17181c; }
-    footer {
-      padding: 35px 8%;
-      border-top: 1px solid #303036;
-      color: #888;
-      font-size: 12px;
-      line-height: 2;
-    }
-    footer strong { color: white; }
-    @media(max-width: 600px) {
-      header { align-items: flex-start; gap: 16px; flex-direction: column; }
-      nav { gap: 15px; }
-      .hero { min-height: 470px; padding: 75px 7%; }
-      section { padding: 60px 7%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="KGiZ Entertainment creates games, interactive platforms and digital worlds for players everywhere.">
+<title>KGiZ Entertainment | We Create Worlds</title>
+
+<style>
+:root {
+  --bg:#090a0d;
+  --panel:#111318;
+  --panel2:#191c22;
+  --red:#e33d48;
+  --white:#f5f5f7;
+  --muted:#9b9da6;
+  --line:#292c33;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit}
+.container {width:88%;max-width:1250px;margin:auto}
+
+/* NAVIGATION */
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(9,10,13,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav {
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo {
+  font-size:29px;
+  font-weight:1000;
+  letter-spacing:2px;
+}
+.logo span {color:var(--red)}
+.logo small {
+  display:block;
+  font-size:8px;
+  letter-spacing:4px;
+  color:#a5a5ac;
+  margin-top:3px;
+}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+.nav-links a {
+  color:#c3c4ca;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.2s;
+}
+.nav-links a:hover {color:var(--red)}
+.menu-btn {
+  display:none;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  padding:10px 13px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero {
+  min-height:670px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 82% 48%,#63202b 0%,#25131a 20%,transparent 55%),
+    linear-gradient(110deg,#090a0d 20%,#111217 70%,#1a1015);
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  width:520px;
+  height:520px;
+  border:1px solid #ffffff12;
+  transform:rotate(45deg);
+  right:7%;
+  top:10%;
+  box-shadow:0 0 0 55px #ffffff06,
+             0 0 0 110px #ffffff04;
+}
+.hero:after {
+  content:"K";
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:clamp(220px,38vw,470px);
+  font-weight:1000;
+  color:#ffffff09;
+  line-height:1;
+}
+.hero-content {
+  position:relative;
+  z-index:2;
+  padding:110px 0;
+  max-width:720px;
+}
+.eyebrow {
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:5px;
+}
+.hero h1 {
+  font-size:clamp(48px,8vw,91px);
+  line-height:.98;
+  letter-spacing:-4px;
+  margin:25px 0;
+  font-weight:1000;
+}
+.hero h1 span {color:var(--red)}
+.hero-desc {
+  max-width:540px;
+  color:#b5b6bd;
+  font-size:15px;
+  line-height:1.9;
+}
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:35px;
+}
+.btn {
+  display:inline-block;
+  padding:16px 25px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  transition:.25s;
+}
+.btn-red {background:var(--red);color:white}
+.btn-red:hover {background:#ff515b;transform:translateY(-3px)}
+.btn-outline {border:1px solid #555862;color:white}
+.btn-outline:hover {border-color:var(--red);color:var(--red)}
+.hero-foot {
+  margin-top:65px;
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.hero-foot div {
+  border-left:2px solid var(--red);
+  padding-left:12px;
+}
+.hero-foot strong {font-size:12px;display:block}
+.hero-foot small {font-size:9px;color:var(--muted);letter-spacing:1px}
+
+/* SECTIONS */
+section {padding:100px 0}
+.section-label {
+  color:var(--red);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+.section-title {
+  font-size:clamp(30px,5vw,49px);
+  margin:17px 0;
+  letter-spacing:-1.5px;
+}
+.section-desc {
+  color:var(--muted);
+  max-width:650px;
+  font-size:14px;
+  line-height:1.9;
+}
+.center {text-align:center}
+.center .section-desc {margin:auto}
+
+/* COMPANY */
+.company {
+  background:#101116;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.company-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+.statement {
+  border-left:3px solid var(--red);
+  padding:25px 30px;
+  background:linear-gradient(100deg,#e33d4812,transparent);
+}
+.statement h3 {font-size:23px;line-height:1.5}
+.statement p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-top:12px;
+}
+.values {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+.value {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  padding:20px;
+}
+.value strong {font-size:13px}
+.value p {font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* PROJECTS */
+.projects {background:var(--bg)}
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:45px;
+}
+.project-card {
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:28px;
+  background:linear-gradient(145deg,#20232a,#111318);
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+}
+.project-card:hover {
+  transform:translateY(-7px);
+  border-color:var(--red);
+}
+.project-card:before {
+  content:"";
+  position:absolute;
+  width:200px;
+  height:200px;
+  right:-90px;
+  top:-70px;
+  border:1px solid #e33d4833;
+  transform:rotate(45deg);
+}
+.project-number {
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.project-symbol {
+  font-size:48px;
+  font-weight:1000;
+  color:#ffffff13;
+  text-align:right;
+}
+.project-card h3 {font-size:26px;margin:15px 0 10px}
+.project-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.project-status {
+  display:inline-block;
+  color:#e9a2a6;
+  border:1px solid #71363b;
+  padding:7px 10px;
+  font-size:9px;
+  letter-spacing:1px;
+  margin-top:20px;
+  align-self:flex-start;
+}
+
+/* DIVISIONS */
+.divisions {background:#111318}
+.division-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:40px;
+}
+.division {
+  padding:25px 20px;
+  border:1px solid var(--line);
+  background:#17191f;
+}
+.division .num {color:var(--red);font-size:11px;font-weight:bold}
+.division h3 {font-size:15px;margin:15px 0 10px}
+.division p {font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* BRAND */
+.brand {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#32161c,#090a0d 70%);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.brand-words {
+  font-size:clamp(25px,5vw,48px);
+  font-weight:1000;
+  letter-spacing:2px;
+  line-height:1.4;
+}
+.brand-words span {color:var(--red)}
+.brand-statement {
+  margin-top:35px;
+  color:#c4c4ca;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+/* FOOTER */
+footer {
+  padding:55px 0 25px;
+  background:#08090b;
+}
+.footer-main {
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:35px;
+}
+.footer-text {max-width:350px}
+.footer-text p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-top:14px;
+}
+.footer-links h4 {
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+.footer-links a {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin:10px 0;
+}
+.footer-links a:hover {color:var(--red)}
+.copyright {
+  border-top:1px solid var(--line);
+  padding-top:22px;
+  color:#73747c;
+  font-size:10px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+@media(max-width:850px) {
+  .company-grid {grid-template-columns:1fr;gap:35px}
+  .project-grid {grid-template-columns:1fr 1fr}
+  .division-grid {grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px) {
+  .container {width:90%}
+  .nav {min-height:68px}
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    padding:25px 5%;
+    background:#101116;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:23px;
+  }
+  .nav-links.open {display:flex}
+  .hero {min-height:610px}
+  .hero-content {padding:80px 0}
+  .hero h1 {letter-spacing:-2px}
+  .hero:after {right:-5%;opacity:.7}
+  section {padding:75px 0}
+  .project-grid {grid-template-columns:1fr}
+  .project-card {min-height:280px}
+  .division-grid {grid-template-columns:1fr 1fr}
+  .values {grid-template-columns:1fr 1fr}
+  .copyright {flex-direction:column}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="logo">KGiZ<span>.</span></div>
-    <nav>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      KGiZ<span>.</span>
+      <small>ENTERTAINMENT</small>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+      MENU ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
       <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
+      <a href="#about">ABOUT US</a>
       <a href="#projects">PROJECTS</a>
+      <a href="#divisions">DIVISIONS</a>
       <a href="#contact">CONTACT</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div class="hero" id="home">
-      <div class="hero-content">
-        <div class="tag">INDEPENDENT GAMING & ENTERTAINMENT</div>
-        <h1>PLAY. CREATE.<br><span>EXPLORE.</span></h1>
+<main>
+<div class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">INDEPENDENT GAMING & ENTERTAINMENT</div>
+
+      <h1>WE CREATE<br><span>WORLDS.</span></h1>
+
+      <p class="hero-desc">
+        We are KGiZ Entertainment. An independent gaming
+        and interactive entertainment company building
+        original games, digital platforms, and experiences
+        for a global community.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-red">EXPLORE OUR PROJECTS →</a>
+        <a href="#about" class="btn btn-outline">DISCOVER KGiZ</a>
+      </div>
+
+      <div class="hero-foot">
+        <div><strong>GAME DEVELOPMENT</strong><small>ORIGINAL EXPERIENCES</small></div>
+        <div><strong>GLOBAL COMMUNITY</strong><small>BUILT FOR PLAYERS</small></div>
+        <div><strong>INNOVATION</strong><small>BEYOND ENTERTAINMENT</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="company" id="about">
+  <div class="container company-grid">
+    <div>
+      <div class="section-label">01 / WHO WE ARE</div>
+      <h2 class="section-title">More Than Games.<br>More Possibilities.</h2>
+      <p class="section-desc">
+        KGiZ Entertainment is a gaming and interactive
+        entertainment company focused on creating original
+        games, publishing digital experiences, and developing
+        platforms that connect players and creators.
+      </p>
+    </div>
+
+    <div>
+      <div class="statement">
+        <h3>We create worlds.<br>You make them legendary.</h3>
         <p>
-          We build immersive gaming experiences, interactive platforms,
-          and digital worlds that bring players together.
-          Welcome to KGiZ Entertainment.
+          Every great experience begins with an idea.
+          We're here to turn those ideas into worlds
+          people can explore, enjoy, and remember.
         </p>
-        <a class="btn" href="#projects">EXPLORE OUR PROJECTS →</a>
+      </div>
+
+      <div class="values">
+        <div class="value">
+          <strong>OUR MISSION</strong>
+          <p>Build innovative and accessible entertainment experiences.</p>
+        </div>
+        <div class="value">
+          <strong>OUR VISION</strong>
+          <p>Grow into a globally recognized gaming entertainment company.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-label">02 / OUR ECOSYSTEM</div>
+    <h2 class="section-title">Our Projects.</h2>
+    <p class="section-desc">
+      Different experiences. One creative vision.
+      Explore the growing KGiZ project portfolio.
+    </p>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <div>
+          <div class="project-number">PROJECT 001 / FLAGSHIP</div>
+          <div class="project-symbol">FPS</div>
+        </div>
+        <div>
+          <h3>KGiZ FPS</h3>
+          <p>
+            An original military first-person shooter
+            designed for PC and Android players.
+          </p>
+          <span class="project-status">IN DEVELOPMENT</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-number">PROJECT 002</div>
+          <div class="project-symbol">GZ</div>
+        </div>
+        <div>
+          <h3>GENZONE</h3>
+          <p>
+            A creative gaming platform centered on
+            avatars, customization, games, and community.
+          </p>
+          <span class="project-status">IN DEVELOPMENT</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-number">PROJECT 003</div>
+          <div class="project-symbol">PT</div>
+        </div>
+        <div>
+          <h3>PLAYTOPIA</h3>
+          <p>
+            An online gaming destination designed
+            to bring accessible entertainment to players.
+          </p>
+          <span class="project-status">IN DEVELOPMENT</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="divisions" id="divisions">
+  <div class="container">
+    <div class="section-label">03 / WHAT WE DO</div>
+    <h2 class="section-title">Our Divisions.</h2>
+    <p class="section-desc">
+      Four creative and operational pillars supporting
+      the KGiZ Entertainment ecosystem.
+    </p>
+
+    <div class="division-grid">
+      <div class="division">
+        <div class="num">DIVISION 01</div>
+        <h3>KGiZ Studios</h3>
+        <p>Original games, creative direction, and development.</p>
+      </div>
+      <div class="division">
+        <div class="num">DIVISION 02</div>
+        <h3>KGiZ Publishing</h3>
+        <p>Game publishing, distribution, and release operations.</p>
+      </div>
+      <div class="division">
+        <div class="num">DIVISION 03</div>
+        <h3>KGiZ Platforms</h3>
+        <p>Gaming websites, digital services, and player platforms.</p>
+      </div>
+      <div class="division">
+        <div class="num">DIVISION 04</div>
+        <h3>KGiZ Interactive</h3>
+        <p>Interactive entertainment and digital experiences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brand">
+  <div class="container">
+    <div class="section-label">OUR PHILOSOPHY</div>
+    <div class="brand-words">
+      PLAY. <span>CREATE.</span><br>
+      EXPLORE. <span>TOGETHER.</span>
+    </div>
+    <p class="brand-statement">
+      WE CREATE WORLDS. YOU MAKE THEM LEGENDARY.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-text">
+        <a href="#home" class="logo">KGiZ<span>.</span></a>
+        <p>
+          Independent gaming and interactive entertainment.
+          Building new worlds, one project at a time.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE</h4>
+        <a href="#about">About KGiZ</a>
+        <a href="#projects">Our Projects</a>
+        <a href="#divisions">Our Divisions</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>OUR ECOSYSTEM</h4>
+        <a href="#projects">KGiZ FPS</a>
+        <a href="#projects">GENZONE</a>
+        <a href="#projects">PLAYTOPIA</a>
       </div>
     </div>
 
-    <section class="about" id="about">
-      <div class="section-tag">WHO WE ARE</div>
-      <h2>Beyond Entertainment.</h2>
-      <p class="intro">
-        KGiZ Entertainment is an independent gaming and interactive
-        entertainment company focused on developing original games,
-        publishing experiences, and creating digital platforms
-        for a global community.
-      </p>
-    </section>
+    <div class="copyright">
+      <span>© 2026 KGiZ Entertainment. All rights reserved.</span>
+      <span>PLAY. CREATE. EXPLORE. TOGETHER.</span>
+    </div>
+  </div>
+</footer>
 
-    <section id="projects">
-      <div class="section-tag">OUR ECOSYSTEM</div>
-      <h2>Built for Players.</h2>
-      <p class="intro">Discover the projects we're developing.</p>
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-      <div class="cards">
-        <div class="card">
-          <div class="number">PROJECT 001</div>
-          <h3>KGiZ FPS</h3>
-          <p>An original military first-person shooter for PC and Android.</p>
-        </div>
-        <div class="card">
-          <div class="number">PROJECT 002</div>
-          <h3>GENZONE</h3>
-          <p>A gaming platform built around avatars, creativity and community.</p>
-        </div>
-        <div class="card">
-          <div class="number">PROJECT 003</div>
-          <h3>PLAYTOPIA</h3>
-          <p>An online gaming destination designed for players worldwide.</p>
-        </div>
-      </div>
-    </section>
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.textContent = isOpen ? "CLOSE ✕" : "MENU ☰";
+});
 
-    <section class="about" id="contact">
-      <div class="section-tag">JOIN OUR JOURNEY</div>
-      <h2>The Future Starts Here.</h2>
-      <p class="intro">
-        We're building new worlds, one project at a time.
-        Follow the journey of KGiZ Entertainment.
-      </p>
-    </section>
-  </main>
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "MENU ☰";
+  });
+});
+</script>
 
-  <footer>
-    <strong>KGiZ Entertainment</strong><br>
-    PLAY. CREATE. EXPLORE. TOGETHER.<br>
-    © 2026 KGiZ Entertainment. All rights reserved.
-  </footer>
 </body>
-            </html>
-            
+                             </html>
+  
