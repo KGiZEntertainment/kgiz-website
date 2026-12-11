@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>KGiZ Entertainment | Play. Create. Explore.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #101114;
+      color: #f4f4f5;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      min-height: 76px;
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #303036;
+      background: #151619;
+    }
+    .logo { font-size: 27px; font-weight: 900; letter-spacing: 2px; }
+    .logo span { color: #e33d46; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: #ddd; text-decoration: none; font-size: 13px; }
+    nav a:hover { color: #ed444d; }
+    .hero {
+      min-height: 540px;
+      padding: 100px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, #101114 5%, #101114e8 45%, #10111466),
+        radial-gradient(ellipse at 85% 50%, #6d2028, #19191e 65%);
+    }
+    .hero-content { max-width: 650px; }
+    .tag { color: #ed4851; letter-spacing: 4px; font-size: 12px; font-weight: bold; }
+    h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1.05; margin: 22px 0; }
+    h1 span { color: #e64049; }
+    .hero p { color: #b8b8c0; line-height: 1.8; max-width: 540px; }
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 25px;
+      background: #d93640;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    section { padding: 75px 8%; }
+    .section-tag { color: #ed4851; font-size: 11px; letter-spacing: 3px; }
+    h2 { font-size: 34px; margin: 13px 0; }
+    .intro { color: #aaa; max-width: 650px; line-height: 1.8; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 35px;
+    }
+    .card {
+      padding: 28px;
+      min-height: 190px;
+      background: #191a1f;
+      border: 1px solid #34343a;
+      border-top: 3px solid #d93640;
+    }
+    .card h3 { margin: 16px 0 10px; }
+    .card p { color: #aaa; font-size: 13px; line-height: 1.7; }
+    .number { color: #e64049; font-weight: bold; font-size: 12px; }
+    .about { background: #17181c; }
+    footer {
+      padding: 35px 8%;
+      border-top: 1px solid #303036;
+      color: #888;
+      font-size: 12px;
+      line-height: 2;
+    }
+    footer strong { color: white; }
+    @media(max-width: 600px) {
+      header { align-items: flex-start; gap: 16px; flex-direction: column; }
+      nav { gap: 15px; }
+      .hero { min-height: 470px; padding: 75px 7%; }
+      section { padding: 60px 7%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">KGiZ<span>.</span></div>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-content">
+        <div class="tag">INDEPENDENT GAMING & ENTERTAINMENT</div>
+        <h1>PLAY. CREATE.<br><span>EXPLORE.</span></h1>
+        <p>
+          We build immersive gaming experiences, interactive platforms,
+          and digital worlds that bring players together.
+          Welcome to KGiZ Entertainment.
+        </p>
+        <a class="btn" href="#projects">EXPLORE OUR PROJECTS →</a>
+      </div>
+    </div>
+
+    <section class="about" id="about">
+      <div class="section-tag">WHO WE ARE</div>
+      <h2>Beyond Entertainment.</h2>
+      <p class="intro">
+        KGiZ Entertainment is an independent gaming and interactive
+        entertainment company focused on developing original games,
+        publishing experiences, and creating digital platforms
+        for a global community.
+      </p>
+    </section>
+
+    <section id="projects">
+      <div class="section-tag">OUR ECOSYSTEM</div>
+      <h2>Built for Players.</h2>
+      <p class="intro">Discover the projects we're developing.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="number">PROJECT 001</div>
+          <h3>KGiZ FPS</h3>
+          <p>An original military first-person shooter for PC and Android.</p>
+        </div>
+        <div class="card">
+          <div class="number">PROJECT 002</div>
+          <h3>GENZONE</h3>
+          <p>A gaming platform built around avatars, creativity and community.</p>
+        </div>
+        <div class="card">
+          <div class="number">PROJECT 003</div>
+          <h3>PLAYTOPIA</h3>
+          <p>An online gaming destination designed for players worldwide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="contact">
+      <div class="section-tag">JOIN OUR JOURNEY</div>
+      <h2>The Future Starts Here.</h2>
+      <p class="intro">
+        We're building new worlds, one project at a time.
+        Follow the journey of KGiZ Entertainment.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>KGiZ Entertainment</strong><br>
+    PLAY. CREATE. EXPLORE. TOGETHER.<br>
+    © 2026 KGiZ Entertainment. All rights reserved.
+  </footer>
+</body>
+            </html>
+            
